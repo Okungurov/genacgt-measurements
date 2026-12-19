@@ -1,6 +1,6 @@
 # Read a lab's CRAM once when realigning it in parts (19 December 2026)
 
-**Status:** Open — CPU measured and halved; the whole-genome FASTQ is being checked against the old way.
+**Status:** Go — the same FASTQ, half the CPU; in GenACGT's main since 19 December 2026. Wall time is the next step.
 
 ## Goal
 A build from a lab's BAM or CRAM is slower than one from FASTQ by the time it takes to get the reads out. Know what that
@@ -55,11 +55,12 @@ whole price of a CRAM is the unpack step.
 
 Record routing checked against the filters on 49.7 M records of the hard places (unplaced pairs, chrM, decoy and other
 unlocalised contigs, chr1's start): identical in every part. Part 2 of the whole CRAM: 138,116,459 records both ways.
-**But** the gzip FASTQ of all 6 parts had different MD5s on the whole genome (same bytes on chr20). Being checked: whether
-the reads differ or only their order (constant-memory comparison).
+Part 2 of the whole CRAM, made both ways and compared in constant memory: R1 and R2 (67,309,949 records each) and the
+singles are the same gzip bytes, the same text and the same set of reads. (A first whole-genome check said "different" for
+every part: the comparison script compared an MD5 with the column holding the part's name. Check the checker.)
 
 ## Verdict
-Open. The CPU of the unpack halves. Wall time only −11%: once CPU is no longer the limit, each part's `collate` (writing
+Go for the CPU. The unpack's CPU halves with the same output. Wall time only −11%: once CPU is no longer the limit, each part's `collate` (writing
 and merging its temporary files) is. A build still waits for the unpack before aligning, so the freed cores help only if
 the unpack can run beside the aligning.
 
@@ -70,6 +71,5 @@ the unpack can run beside the aligning.
   constant-memory, order-free hash of each record.
 
 ## Next
-- The whole-genome FASTQ check (same reads? same order?).
-- Then the wall time: more parts, `collate -f` (needs records-same check after the aligner), or feeding minibwa without the
+- The wall time: more parts, `collate -f` (needs records-same check after the aligner), or feeding minibwa without the
   FASTQ hop.
