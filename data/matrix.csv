@@ -50,3 +50,4 @@ date,mac,app_build,generation,test_copy,lab,kind,coverage,gigabases,status,stopp
 2026-12-19 15:08,M5 Pro,202612191400,minibwa-rs+samtools-rs+bins (0.1.6),yes,Sequencing.com,fastq,27.5x,,done,,40.5,,32.3,8.1,13.6,12.8,1.0,-0.09,7.0,54979d4c2964,test run,first-run-estimate 19 Dec
 2026-12-19 16:45,M5 Pro,202612191634,minibwa-rs+samtools-rs+bins (0.1.6),yes,Sequencing.com,fastq,27.5x,,interrupted,6.8 min in; running then: bins,,,,,15.8,7.4,0.9,0.0,2.1,,test run,stopped by me at 16:50 (the estimate check needed only its first minute)
 2026-12-19 17:02,M5 Pro,202612191634,minibwa-rs+samtools-rs+bins (0.1.6),yes,Sequencing.com,fastq,27.5x,,done,,40.7,,32.5,8.2,13.5,12.7,0.88,-0.02,6.2,54979d4c2964,test run,first-build estimate check: ~40 min said in the first minute (was 73)
+2026-12-19 19:27,M5 Pro,202612191920,minibwa-rs+samtools-rs+bins (0.1.7),yes,Sequencing.com,fastq,27.5x,,done,,37.8,,29.5,8.3,13.7,12.8,0.86,-0.01,7.7,54979d4c2964,test run,full_runs_testapp seqcom
