@@ -1,0 +1,32 @@
+# GenACGT measurements
+
+Every measurement made while building [GenACGT](https://github.com/Okungurov/GenACGT), experiments included, with what we
+tried to achieve and what came out. The point is the record: before trying an idea, look here first, so the same dead end
+is not walked twice and a decision starts from numbers already measured.
+
+## How to read it
+
+- `experiments/` — one page per experiment, newest first by date in the file name. Each says the **goal**, the
+  **hypothesis**, the **setup** (Mac, data, tool versions, commands), the **numbers**, the **verdict** (Go, No-Go, Open) and
+  **what not to retry, and why**.
+- `data/runs.csv` — every timed run in one table (what, on which Mac, how long, notes).
+- `TEMPLATE.md` — the form a new experiment page follows.
+
+## Macs
+
+| name | chip | cores | memory |
+|---|---|---|---|
+| M5 Pro | Apple M5 Pro | 18 | 24 GB |
+| M1 Pro | Apple M1 Pro | 10 | 16 GB |
+
+## Data and privacy
+
+Kits are the people's own genomes. Here they are named only by lab, file kind and coverage ("tellmeGen 38.6x CRAM",
+"Sequencing.com 28.9x FASTQ"); no kit ID, name, path or address is published. Public data (GIAB HG002, CHM13) is named as
+it is. `tools/check-private.sh` runs before every push.
+
+## Status words
+
+- **Go** — measured better and the same output; adopted or to be adopted.
+- **No-Go** — measured and rejected; the page says why, so it is not tried again without a new reason.
+- **Open** — measured in part; the page says what is missing.
