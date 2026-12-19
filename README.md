@@ -9,7 +9,11 @@ is not walked twice and a decision starts from numbers already measured.
 - `experiments/` — one page per experiment, newest first by date in the file name. Each says the **goal**, the
   **hypothesis**, the **setup** (Mac, data, tool versions, commands), the **numbers**, the **verdict** (Go, No-Go, Open) and
   **what not to retry, and why**.
-- `data/runs.csv` — every timed run in one table (what, on which Mac, how long, notes).
+- `data/matrix.csv` — **the measurement matrix**: one row per whole build, with everything needed to compare it with
+  another: Mac, GenACGT build, tools' **generation**, test copy or not, kit (lab, kind, coverage), date, time per stage
+  (unpack, align, sort + mark duplicates), CPU, the tools' peak memory, swap at start and its growth, and the records' MD5
+  (same MD5 = the same BAM). Compare only rows of the same generation.
+- `data/runs.csv` — every timed run in one table (what, on which Mac, how long, notes), experiments included.
 - `TEMPLATE.md` — the form a new experiment page follows.
 
 ## Macs
@@ -18,6 +22,13 @@ is not walked twice and a decision starts from numbers already measured.
 |---|---|---|---|
 | M5 Pro | Apple M5 Pro | 18 | 24 GB |
 | M1 Pro | Apple M1 Pro | 10 | 16 GB |
+
+## Generations
+
+What a build ran with, as one word: `minibwa` or `minibwa-rs` (samtools-rs' port), `samtools` or `samtools-rs`, `sort` (one
+sort) or `bins` (GenACGT's sort in bins, from 14 December 2026). Rows from before 19 December 2026 had no generation
+recorded; it is filled from the date (bins from 14 Dec, the port from 17 Dec) or from the test log, and the `evidence`
+column says which. "unknown" means it could not be told. From 19 December GenACGT records it itself with every build.
 
 ## Data and privacy
 
