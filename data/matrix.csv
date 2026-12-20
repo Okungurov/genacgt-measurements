@@ -58,3 +58,4 @@ date,mac,app_build,generation,test_copy,lab,kind,coverage,gigabases,status,stopp
 2026-12-20 08:12,M5 Pro,202612200805,minibwa-rs+samtools-rs(all)+bins (0.1.7),yes,Sequencing.com,fastq,27.5x,,done,,40.0,,30.6,9.5,13.0,12.2,0.81,-0.04,8.3,54979d4c2964,test run,full_runs_testapp seqcom
 2026-12-20 09:22,M5 Pro,202612200915,minibwa-rs+samtools-rs(all)+bins (0.1.7),yes,Sequencing.com,fastq,27.5x,,done,,37.4,,30.2,7.2,13.6,11.7,0.77,0.0,4.0,54979d4c2964,test run,full_runs_testapp seqcom
 2026-12-20 11:34,M5 Pro,202612201127,minibwa-rs+samtools-rs(all)+bins (0.1.7),yes,Sequencing.com,fastq,27.5x,,done,,36.9,,30.3,6.6,13.8,11.1,0.77,0.0,4.7,54979d4c2964,test run,full_runs_testapp seqcom
+2026-12-20 12:46,M5 Pro,202612201240,minibwa-rs+samtools-rs(all)+bins (0.1.8),yes,Sequencing.com,fastq,27.5x,,done,,36.4,,29.8,6.7,14.0,11.3,0.77,0.0,3.9,54979d4c2964,test run,full_runs_testapp seqcom
