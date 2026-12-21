@@ -1,6 +1,6 @@
 # minibwa on the Mac's GPU (Metal), George's experiment, on the M5 Pro (2026-12-21)
 
-**Status:** Open — the SAM is the same; CPU drops a lot, wall time on 1M pairs barely moves. Needs a long run before any switch.
+**Status:** Open — the SAM is the same everywhere. M5 Pro: the seed extension on the GPU is −23% wall on 100M pairs. M1 Pro: it loses (up to 2.5× slower); mate rescue alone is neutral there.
 
 ## Goal
 George (gecube) put minibwa's mate rescue (`ksw_ll_u8`) and seed extension (`ksw_extd2`) on the GPU
@@ -32,16 +32,39 @@ Wall s / CPU s / peak RSS GB, rounds 1 and 2:
 - The app's minibwa (samtools-rs 0.1.8, 20 Dec) on the same pairs: 51.1 s CPU (Sequencing.com), 93.4 s (Nebula), so the
   fork's CPU mode is a fair stand-in.
 
+## Long run, M5 Pro (100M pairs)
+Sequencing.com 100M pairs (a third of the 27.5x kit), same binary and index, `-t 16`, one run per mode in the order below,
+reads on the internal disk, no swap growth (0.90 GB all through). SAM md5 196bcffd in every mode.
+
+| mode | wall s | CPU s | peak GB |
+|---|---:|---:|---:|
+| CPU | 335 | 5302 | 7.7 |
+| extd2 | **257 (−23%)** | 4175 (−21%) | 9.2 |
+| rescue | 286 (−15%) | 4625 (−13%) | 8.5 |
+| both | 306 (−9%) | 3427 (−35%) | 9.7 |
+
+## Short run, M1 Pro (16 GB)
+MacBookPro18,1, 10 cores, `-t 8`, same binary (built there), same index and 1M pairs, same order, two rounds; round 2:
+
+| mode | Sequencing.com wall / CPU | Nebula wall / CPU | peak GB |
+|---|---|---|---:|
+| CPU | 15.1 / 94 | 19.8 / 138 | 7.5 |
+| rescue | 15.1 / 85 | 19.3 / 131 | 7.9 |
+| extd2 | **21.0** / 87 | **49.8** / 173 | 8.4–9.1 |
+| both | 20.4 / 86 | 36.7 / 179 | 9.0 |
+
+The same SAMs as on the M5. Swap rose from 0 to 0.3 GB in round 1's Nebula extd2 run. A long run on the M1 was started
+and stopped on the person's word (short test only).
+
 ## Verdict
-Open. On the M5 Pro, unlike George's M4 Pro on GRCh38, **the seed extension wins** (CPU −18 to −40%, wall −10%), and
-Nebula's reads (the ones that cost the most CPU, task #31) gain most. Doing both at once loses wall time on both kits
-(+2–4%), and rescue alone gains least on Nebula. 1M pairs is only 4–7 s of mapping, so wall here is within the start
-and tail of each run; CPU is the reliable number.
+Open. On the M5 Pro, unlike George's M4 Pro on GRCh38, **the seed extension wins**: −23% wall on 100M pairs, and on
+1M pairs Nebula's reads (the ones that cost the most CPU, task #31) gain most CPU. Both at once saves most CPU but less
+wall than either alone. On the M1 Pro (16 GB GPU, 16 cores) the extension loses badly and rescue is about neutral. So a
+switch would have to be per Mac (by GPU, not memory alone), and the M5's numbers are from one run per mode.
 
 ## Do not retry because
 —
 
 ## Next
-A whole build's aligning (or 10M+ pairs) with `extd2` and `rescue` against CPU on the M5, watching wall and memory with
-the app's other steps; then one control on the M1 (16 GB), where the +1–3 GB may cost more than it saves.
+A whole build in the app with `gpu-extd2` on the M5 once samtools-rs#10 is released (wall, memory, records the same).
 In the app this needs samtools-rs#10 in a release (`SAMTOOLS_RS_ACCEL=gpu-extd2`, `gpu-rescue`).
