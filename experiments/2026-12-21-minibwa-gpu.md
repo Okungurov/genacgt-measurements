@@ -95,3 +95,9 @@ In the app this needs samtools-rs#10 in a release (`SAMTOOLS_RS_ACCEL=gpu-extd2`
 - nebula:cmb (C minibwa apple-gpu 3fd0ce2, GPU off; samtools-rs 0.1.8 all): **46.83 min**, records MD5 8823c6ad = baseline ✔; tools peak 11.2 GB, swap max 0.9 GB.
 - Asked for: B5 streamed parts (`-build.streamParts YES`) + CRAM in the build (`-build.alsoCRAM YES`). **Neither ran** — two app bugs: (1) the argument arrives as the string "YES", `object(forKey:) as? Bool` read it as unset → old 6-parts-on-disk path; (2) 0.1.8's `--version` says `Extensions: markdup sort --rs-also-output`, the app looked for `markdup --rs-also-output` → "can't write CRAM". Both fixed in build 202612211548. So 46.83 is the old path again (46.7 before): reproducible.
 - nebula:gpu stopped by choice (same old path, repeat of 49.3). The new path + CRAM are measured in A5.
+
+## A5a, 21 Dec 2026 16:05 — Nebula 35.4x CRAM, M5 Pro, build 202612211548, samtools-rs 0.1.9 (port minibwa, CPU), B5 streamed parts + CRAM in the build
+- Build GRCh38: **37.68 min** (old parts path 46.83 → **−19.5%**). CRAM written in the build ✔ (B1 now runs).
+- Records MD5 37d69804 ≠ 8823c6ad. flagstat: primary 740,007,234 = same (no read lost); supplementary 3,788,824 vs 3,869,469 (−80,645), properly paired 95.95% vs 95.99%, mate on another chr 15,596,728 vs 15,763,702, duplicates 11,253,529 vs 11,273,549. Reading: the streamed path feeds minibwa the parts interleaved (fqmerge), so its batches and per-batch insert-size estimate (mb_pestat) differ → slightly different pairing; not the same output as the parts path. Decision pending (the person).
+- The follow-up "Check CRAM against BAM" failed at once: samtools-rs 0.1.9 flagstat refuses `--input-fmt-option` → fixed in build 202612211724 (view -T | flagstat -). CRAM size not collected (script looked for a CRAM newer than the monitor file; fixed).
+- nebula:portgpu not run (stopped by choice, next session).
