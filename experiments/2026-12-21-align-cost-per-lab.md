@@ -43,3 +43,7 @@ Reading: the aligning costs 0.19–0.29 min per Gbp of reads on the M5 whatever 
 takes longer than its x says. The app's estimate already goes by gigabases (`SpeedBook`, `SpeedRun.Facts`), so nothing to
 change there. Gap: the test runs since 17 Dec record coverage but not gigabases in the matrix: full_runs_testapp.zsh should
 write the kit's Gbp (from the source's counted reads) so per-Gbp rows exist for Nebula/Wegen/tellmeGen CRAM on the new path.
+
+New path since 17 Dec (matrix with gigabases from the speed book, unpack + align per Gbp, M5): Sequencing.com FASTQ 0.19;
+Nebula CRAM 0.32 (A5b, port GPU, parts) to 0.39 (cmb). A lab CRAM still costs 1.7–2× a FASTQ per gigabase: that gap is
+what B2 (parts streamed, no FASTQ on disk) works on. Wegen and tellmeGen test runs have no speed-book twin, so no Gbp yet.
