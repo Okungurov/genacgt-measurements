@@ -1,6 +1,6 @@
 # minibwa on the Mac's GPU (Metal), George's experiment, on the M5 Pro (2026-12-21)
 
-**Status:** Open — the SAM is the same everywhere. M5 Pro: the seed extension on the GPU is −23% wall on 100M pairs. M1 Pro: it loses (up to 2.5× slower); mate rescue alone is neutral there.
+**Status:** No-Go for now (whole build −3.5% for +5 GB; one run each) — the SAM is the same everywhere. M5 Pro: the seed extension on the GPU is −23% wall on 100M pairs. M1 Pro: it loses (up to 2.5× slower); mate rescue alone is neutral there.
 
 ## Goal
 George (gecube) put minibwa's mate rescue (`ksw_ll_u8`) and seed extension (`ksw_extd2`) on the GPU
@@ -55,6 +55,18 @@ MacBookPro18,1, 10 cores, `-t 8`, same binary (built there), same index and 1M p
 
 The same SAMs as on the M5. Swap rose from 0 to 0.3 GB in round 1's Nebula extd2 run. A long run on the M1 was started
 and stopped on the person's word (short test only).
+
+## Whole build, M5 Pro (the app, test copy)
+Sequencing.com 27.5x FASTQ → GRCh38, C minibwa `apple-gpu` as the app's minibwa (GENACGT_BIN_DIR copy), samtools-rs 0.1.8
+for every other command, markdup per bin; builds 202612210741 (gpu) and 202612211040 (no GPU; only the LA changed).
+
+| | whole build | minibwa running | tools' peak | avg CPU |
+|---|---:|---:|---:|---:|
+| `MB_GPU_EXTD2=1` | **35.9 min** | 31.1 min | 13.4 GB | 1169% |
+| no GPU | 37.2 min | 32.2 min | 8.3 GB | 1389% |
+
+Records 54979d4c in both. Nebula 35.4x CRAM with the GPU: 49.3 min (its baseline not run). In the build the extension
+saves ~3.5% wall and ~16% CPU for +5 GB: minibwa shares the cores with fixmate, the bins and FASTQ decompression.
 
 ## Verdict
 Open. On the M5 Pro, unlike George's M4 Pro on GRCh38, **the seed extension wins**: −23% wall on 100M pairs, and on
