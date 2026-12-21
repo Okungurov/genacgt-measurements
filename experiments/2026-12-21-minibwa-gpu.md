@@ -101,3 +101,15 @@ In the app this needs samtools-rs#10 in a release (`SAMTOOLS_RS_ACCEL=gpu-extd2`
 - Records MD5 37d69804 ≠ 8823c6ad. flagstat: primary 740,007,234 = same (no read lost); supplementary 3,788,824 vs 3,869,469 (−80,645), properly paired 95.95% vs 95.99%, mate on another chr 15,596,728 vs 15,763,702, duplicates 11,253,529 vs 11,273,549. Reading: the streamed path feeds minibwa the parts interleaved (fqmerge), so its batches and per-batch insert-size estimate (mb_pestat) differ → slightly different pairing; not the same output as the parts path. Decision pending (the person).
 - The follow-up "Check CRAM against BAM" failed at once: samtools-rs 0.1.9 flagstat refuses `--input-fmt-option` → fixed in build 202612211724 (view -T | flagstat -). CRAM size not collected (script looked for a CRAM newer than the monitor file; fixed).
 - nebula:portgpu not run (stopped by choice, next session).
+
+## A5b, 21 Dec 2026 18:13 — Nebula 35.4x CRAM, M5 Pro (24 GB), build 202612211737, samtools-rs 0.1.9 minibwa `gpu-extd2`, old parts path + CRAM in the build
+- Build GRCh38: **39.4 min** (port CPU on the same parts path 46.7 → **−15.6%**). Records MD5 **8823c6ad = baseline ✔** (the GPU does not change the output).
+- flagstat: 743,876,703 total, 740,007,234 primary, 3,869,469 supplementary (= baseline). BAM 90,381,123,168 B, CRAM 53,922,139,879 B.
+- Peak: tools 13.1 GB (minibwa 10.5 GB RSS, sort 7.2 GB), swap max 1.06 GB, CPU max 1687%.
+- CRAM-vs-BAM check (the app's follow-up) paused mid-run at the person's word (noisy) → cram.records.md5 not collected yet.
+- First try 17:35 failed before the build: the person's real GenACGT was opened during staging, the test copy made no store. Rule: the real app stays closed during a test run.
+- Contrast: with 0.1.8 C minibwa `MB_GPU_EXTD2=1` the GPU lost (+5.6%); with 0.1.9's port + `gpu-extd2` it wins on the M5. The M1 control run is still to do.
+
+## B2 side check, 21 Dec 2026 17:54 — minibwa per part side by side (chr20:1-18M of the same CRAM, 4.47M reads)
+- Two gz files, -t 18: 6.3 s, RSS 6.76 GB; one interleaved stream, --mmap: 5.5 s, RSS 6.73 GB; **same SAM** (b5188f24).
+- 4 × minibwa --mmap -t 4 at once: swap to 10 GB, still running after 18 min → killed. **Do not retry because**: on 24 GB, minibwa's ~6.7 GB each does not share under --mmap; aligners per part run one after another.
