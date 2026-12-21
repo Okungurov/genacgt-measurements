@@ -68,6 +68,16 @@ for every other command, markdup per bin; builds 202612210741 (gpu) and 20261221
 Records 54979d4c in both. Nebula 35.4x CRAM with the GPU: 49.3 min (its baseline not run). In the build the extension
 saves ~3.5% wall and ~16% CPU for +5 GB: minibwa shares the cores with fixmate, the bins and FASTQ decompression.
 
+## Whole build, Nebula 35.4x CRAM (realigned in parts on disk), M5 Pro
+| | whole build | minibwa running | tools' peak | avg CPU |
+|---|---:|---:|---:|---:|
+| `MB_GPU_EXTD2=1` | 49.3 min | 38.7 min | 12.7 GB | 853% |
+| no GPU | **46.7 min** | 36.1 min | 10.9 GB | 1111% |
+
+Records 8823c6ad in both. The GPU **loses** 2.6 min (+5.6%) on the kit whose reads gain most in isolation (Nebula: 45% of
+minibwa's CPU in the seed extension). With GPU + `-t 22` on Sequencing.com: 36.4 min (vs 35.9 at -t 18, 37.2 no GPU): the
+idle cores are not a thread-count limit. Next: the B5 path (parts streamed into one aligner, unpackers beside it) ± GPU.
+
 ## Verdict
 Open. On the M5 Pro, unlike George's M4 Pro on GRCh38, **the seed extension wins**: −23% wall on 100M pairs, and on
 1M pairs Nebula's reads (the ones that cost the most CPU, task #31) gain most CPU. Both at once saves most CPU but less
