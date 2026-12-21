@@ -90,3 +90,8 @@ switch would have to be per Mac (by GPU, not memory alone), and the M5's numbers
 ## Next
 A whole build in the app with `gpu-extd2` on the M5 once samtools-rs#10 is released (wall, memory, records the same).
 In the app this needs samtools-rs#10 in a release (`SAMTOOLS_RS_ACCEL=gpu-extd2`, `gpu-rescue`).
+
+## A4, 21 Dec 2026 14:40 — Nebula 35.4x CRAM, M5 Pro, build 202612211423 (8c2194c), test copy
+- nebula:cmb (C minibwa apple-gpu 3fd0ce2, GPU off; samtools-rs 0.1.8 all): **46.83 min**, records MD5 8823c6ad = baseline ✔; tools peak 11.2 GB, swap max 0.9 GB.
+- Asked for: B5 streamed parts (`-build.streamParts YES`) + CRAM in the build (`-build.alsoCRAM YES`). **Neither ran** — two app bugs: (1) the argument arrives as the string "YES", `object(forKey:) as? Bool` read it as unset → old 6-parts-on-disk path; (2) 0.1.8's `--version` says `Extensions: markdup sort --rs-also-output`, the app looked for `markdup --rs-also-output` → "can't write CRAM". Both fixed in build 202612211548. So 46.83 is the old path again (46.7 before): reproducible.
+- nebula:gpu stopped by choice (same old path, repeat of 49.3). The new path + CRAM are measured in A5.
