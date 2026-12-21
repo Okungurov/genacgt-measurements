@@ -59,7 +59,7 @@ and stopped on the person's word (short test only).
 ## Verdict
 Open. On the M5 Pro, unlike George's M4 Pro on GRCh38, **the seed extension wins**: −23% wall on 100M pairs, and on
 1M pairs Nebula's reads (the ones that cost the most CPU, task #31) gain most CPU. Both at once saves most CPU but less
-wall than either alone. On the M1 Pro (16 GB GPU, 16 cores) the extension loses badly and rescue is about neutral. So a
+wall than either alone. On the M1 Pro (16 GB) the extension loses badly and rescue is about neutral. So a
 switch would have to be per Mac (by GPU, not memory alone), and the M5's numbers are from one run per mode.
 
 ## Do not retry because
