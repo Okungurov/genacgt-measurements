@@ -119,3 +119,10 @@ In the app this needs samtools-rs#10 in a release (`SAMTOOLS_RS_ACCEL=gpu-extd2`
 - Why: the app now bundles samtools-rs 0.2.0, whose `cat` joins CRAM, and sends `cat` to the port (`SamtoolsRS.runnable`); the test put 0.1.9's binaries in place, and 0.1.9 has no CRAM cat. Not a B2 fault: the BAM (90.56 GB) was written; its records were not collected (removed with the failed run).
 - **Do not retry because**: RS_PORT older than the app's port breaks any step that relies on the newer port (here CRAM cat). Test the app's own port, or the newer one.
 - Next: A5c2 (0.2.0, streamed parts) then A5d (0.2.0, parts path = baseline for 0.2.0), records must be equal.
+
+## A5c2, 22 Dec 2026 05:52 — Nebula 35.4x CRAM, M5 Pro (24 GB), build 202612212247, samtools-rs 0.2.0 (the app's own) CPU, parts streamed one after another (B2 v2) + CRAM
+- Staging the CRAM: 04:48–05:51 (63 min, external disk). Build GRCh38 **37.90 min** (incl. writing the CRAM); then "Check CRAM against BAM" ✔ 4.37 min.
+- flagstat **identical** to the baseline (A5b / 8823c6ad run): 743,876,703 total, 3,869,469 supplementary, 95.99% properly paired.
+- Records MD5 **28f388d7 ≠ 8823c6ad** — but the baseline is 0.1.9 on the parts path. Not comparable yet: A5d (0.2.0, parts path) tells whether 0.2.0 itself changes records. Time vs 46.7 (0.1.9 parts path) also waits for A5d.
+- CRAM vs BAM records explained (chr1:1,000,000–1,001,000, 163 reads): columns 1–11 identical; CRAM decode adds an `MD` tag and reorders tags (BAM `RG NM AS md MQ MC ms` → CRAM `AS md MQ MC ms MD NM RG`). So A5b's whole-record CRAM MD5 4a3ee8b9 ≠ BAM is tag text, not data. A CRAM check by records must compare columns 1–11 + sorted tags without MD (or `--no-PG`-style normalisation), not raw `view | md5`.
+- Paused at the person's word (noise) before A5d.
