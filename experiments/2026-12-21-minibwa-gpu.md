@@ -113,3 +113,9 @@ In the app this needs samtools-rs#10 in a release (`SAMTOOLS_RS_ACCEL=gpu-extd2`
 ## B2 side check, 21 Dec 2026 17:54 — minibwa per part side by side (chr20:1-18M of the same CRAM, 4.47M reads)
 - Two gz files, -t 18: 6.3 s, RSS 6.76 GB; one interleaved stream, --mmap: 5.5 s, RSS 6.73 GB; **same SAM** (b5188f24).
 - 4 × minibwa --mmap -t 4 at once: swap to 10 GB, still running after 18 min → killed. **Do not retry because**: on 24 GB, minibwa's ~6.7 GB each does not share under --mmap; aligners per part run one after another.
+
+## A5c, 22 Dec 2026 03:02 — Nebula 35.4x CRAM, M5 Pro, build 202612212247, samtools-rs 0.1.9 (RS_PORT) CPU, parts streamed one after another (B2 v2) + CRAM
+- Staging the 50 GB CRAM from the external disk: 03:02–04:06 (64 min). Build started 04:07, **failed 04:44 (37.27 min)** at the CRAM's last step: `samtools cat: CRAM input is not supported by this port`.
+- Why: the app now bundles samtools-rs 0.2.0, whose `cat` joins CRAM, and sends `cat` to the port (`SamtoolsRS.runnable`); the test put 0.1.9's binaries in place, and 0.1.9 has no CRAM cat. Not a B2 fault: the BAM (90.56 GB) was written; its records were not collected (removed with the failed run).
+- **Do not retry because**: RS_PORT older than the app's port breaks any step that relies on the newer port (here CRAM cat). Test the app's own port, or the newer one.
+- Next: A5c2 (0.2.0, streamed parts) then A5d (0.2.0, parts path = baseline for 0.2.0), records must be equal.
