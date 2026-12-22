@@ -126,3 +126,9 @@ In the app this needs samtools-rs#10 in a release (`SAMTOOLS_RS_ACCEL=gpu-extd2`
 - Records MD5 **28f388d7 ≠ 8823c6ad** — but the baseline is 0.1.9 on the parts path. Not comparable yet: A5d (0.2.0, parts path) tells whether 0.2.0 itself changes records. Time vs 46.7 (0.1.9 parts path) also waits for A5d.
 - CRAM vs BAM records explained (chr1:1,000,000–1,001,000, 163 reads): columns 1–11 identical; CRAM decode adds an `MD` tag and reorders tags (BAM `RG NM AS md MQ MC ms` → CRAM `AS md MQ MC ms MD NM RG`). So A5b's whole-record CRAM MD5 4a3ee8b9 ≠ BAM is tag text, not data. A CRAM check by records must compare columns 1–11 + sorted tags without MD (or `--no-PG`-style normalisation), not raw `view | md5`.
 - Paused at the person's word (noise) before A5d.
+
+## A5d, 22 Dec 2026 07:43 — Nebula 35.4x CRAM, M5 Pro, build 202612212247, samtools-rs 0.2.0 CPU, parts path (baseline for 0.2.0) + CRAM
+- Build GRCh38 **41.77 min** (incl. CRAM). Records MD5 **8823c6ad = the 0.1.9 baseline** → 0.2.0 does not change the records. flagstat identical.
+- So **A5c2 (streamed parts, B2 v2) vs A5d (parts path), same tools: 37.90 vs 41.77 min = −9.3%**.
+- A5c2's BAM records 28f388d7 ≠ 8823c6ad, but its CRAM's records (4a3ee8b9) equal A5b's CRAM made from an 8823c6ad BAM → the reads, positions, flags, CIGAR, sequence and qualities are the same; the BAMs differ only in tag text that CRAM rewrites (tag order or a tag CRAM regenerates: MD/NM). Which tag: to check on a small region before B2 v2 becomes the default.
+- Lesson: `view | tee >(cut -f1-11 | md5) | md5` made the BAM's pass 97 min instead of ~20 (cut single-threaded on 744M lines) — reverted.
