@@ -172,9 +172,24 @@ date,task,machine,cores,memory_gb,mode,source_disk,work_disk,parts,fastq_threads
 2026-12-20,"FAILED: memory by each bin's size (3.5x its file), admitted by free memory, cores the only cap",M5 Pro,18,24,-,internal,internal,6,2,39.5,29.8,,GRCh38,"sort step 9.7 min (worse); tools 16.2 GB; swap +0.17 GB; each sort held 1.9 GB, 1-3 at once; records 54979d4c"
 2026-12-20,"Sort step: cores/2 at once (9), even share, biggest first (bd4c5e7)",M5 Pro,18,24,-,internal,internal,6,2,34.4,29.6,,GRCh38,sort step 4.8 min; tools 7.7 GB; records 54979d4c. Kept
 2026-12-20,FAILED: markdup per bin with one view packing every bin,M5 Pro,18,24,-,internal,internal,6,2,40.0,30.6,,GRCh38,sort step 9.5 min vs 8.5 (the view's one thread became the limit); records 54979d4c
-2026-12-22,"Wegen 25.8x CRAM, streamed parts, BAM+CRAM",M5 Pro,18,24,-,internal,internal,,,31.58,,,GRCh38,samtools-rs 0.2.0; Temp peak 183 GB; CRAM records 3e4e97e3
-2026-12-22,"Wegen 25.8x CRAM, parts path, BAM+CRAM",M5 Pro,18,24,-,internal,internal,,,31.51,,,GRCh38,samtools-rs 0.2.0; Temp peak 91 GB; CRAM records 3e4e97e3
+2026-12-22,"WeGene 25.8x CRAM, streamed parts, BAM+CRAM",M5 Pro,18,24,-,internal,internal,,,31.58,,,GRCh38,samtools-rs 0.2.0; Temp peak 183 GB; CRAM records 3e4e97e3
+2026-12-22,"WeGene 25.8x CRAM, parts path, BAM+CRAM",M5 Pro,18,24,-,internal,internal,,,31.51,,,GRCh38,samtools-rs 0.2.0; Temp peak 91 GB; CRAM records 3e4e97e3
 2026-12-22,"tellmeGen 38.6x CRAM, streamed parts, BAM+CRAM",M5 Pro,18,24,-,internal,internal,,,45.99,,,GRCh38,samtools-rs 0.2.0; Temp peak 250 GB; CRAM records 9aa13e20
 2026-12-22,"tellmeGen 38.6x CRAM, parts path, BAM+CRAM",M5 Pro,18,24,-,internal,internal,,,48.31,,,GRCh38,samtools-rs 0.2.0; Temp peak 154 GB; CRAM records 9aa13e20
 2026-12-22,"Nebula 35.4x CRAM, minibwa-rs CPU",M1 Pro,10,16,-,external,,,,93.07,,,GRCh38,samtools-rs 0.2.0; checksum lost
 2026-12-22,"Nebula 35.4x CRAM, minibwa-rs gpu-rescue",M1 Pro,10,16,-,external,,,,90.38,,,GRCh38,samtools-rs 0.2.0; records 69802e98
+2026-12-21,"Nebula 35.4x CRAM, parts path, BAM+CRAM, gpu-extd2",M5 Pro,18,24,-,internal,internal,,,39.4,,,GRCh38,"samtools-rs 0.1.9; BAM records 8823c6ad, as the CPU run of 22 Dec"
+2026-12-22,"Nebula 35.4x CRAM, streamed parts, BAM+CRAM",M5 Pro,18,24,-,internal,internal,,,37.90,,,GRCh38,samtools-rs 0.2.0; BAM records 28f388d7
+2026-12-22,"Nebula 35.4x CRAM, parts path, BAM+CRAM",M5 Pro,18,24,-,internal,internal,,,41.77,,,GRCh38,samtools-rs 0.2.0; BAM records 8823c6ad
+2026-12-22,"WeGene 25.8x CRAM, streamed parts, FASTQ straight into the pipe, BAM+CRAM",M5 Pro,18,24,-,internal,internal,,,32.02,,,GRCh38,"samtools-rs 0.2.0; Temp peak 94 GB; flagstat the same, CRAM records fc2e46a8 (hashed with another read group name)"
+2026-12-22,"Nebula 35.4x CRAM, minibwa-rs CPU, again",M1 Pro,10,16,-,external,,,,100.52,,,GRCh38,samtools-rs 0.2.0; records 69802e98
+2026-12-22,"tellmeGen 38.6x CRAM, streamed parts, FASTQ straight into the pipe, BAM+CRAM",M5 Pro,18,24,-,internal,internal,,,44.98,,,GRCh38,samtools-rs 0.2.2; Temp peak 142 GB; CRAM records 9aa13e20
+2026-12-22,"Nebula 35.4x CRAM, minibwa-rs CPU",M1 Pro,10,16,-,external,,,,101.23,,,GRCh38,samtools-rs 0.2.2; records 69802e98; smbd held one core
+2026-12-23,"Nebula 35.4x CRAM, streamed parts, FASTQ straight into the pipe, BAM+CRAM",M5 Pro,18,24,-,internal,internal,,,37.27,,,GRCh38,samtools-rs 0.2.2; Temp peak 118 GB; CRAM records 4a3ee8b9
+2026-12-23,"Nebula 35.4x CRAM, streamed parts, FASTQ straight into the pipe, BAM+CRAM, gpu-extd2",M5 Pro,18,24,-,internal,internal,,,45.57,,,GRCh38,samtools-rs 0.2.2; Temp peak 118 GB; CRAM records 4a3ee8b9; memory pressure
+2026-12-23,"Nebula 35.4x CRAM, minibwa-rs gpu-rescue",M1 Pro,10,16,-,external,,,,96.46,,,GRCh38,samtools-rs 0.2.2; records 69802e98; smbd held one core
+2026-12-23,"Nebula 35.4x CRAM, parts path (4), BAM only",M5 Pro,18,24,-,internal,internal,,,41.87,,,GRCh38,samtools-rs 0.2.2; Temp peak 160 GB; records 69802e98
+2026-12-23,"Sequencing.com 27.5x FASTQ, BAM+CRAM",M5 Pro,18,24,-,internal,internal,,,36.95,,,GRCh38,"samtools-rs 0.2.2; Temp peak 96 GB; CRAM records 087f83a1, first of its kind; flagstat as in the builds of 17-21 Dec"
+2026-12-23,"Nebula 35.4x CRAM, minibwa-rs gpu-rescue --inflight 2 --mem=0",M1 Pro,10,16,-,external,,,,115.71,,,GRCh38,samtools-rs 0.2.2; records 69802e98; smbd held one core
+2026-12-23,"Nebula 35.4x CRAM, minibwa-rs CPU, after a restart",M1 Pro,10,16,-,external,,,,93.64,,,GRCh38,samtools-rs 0.2.3; records 69802e98
+2026-12-23,"Nebula 35.4x CRAM, minibwa-rs gpu-rescue, after a restart",M1 Pro,10,16,-,external,,,,87.16,,,GRCh38,samtools-rs 0.2.3; records 69802e98

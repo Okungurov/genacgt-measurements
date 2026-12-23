@@ -6,7 +6,7 @@ M5 Pro, minibwa (C or port):
 | Biocampus | fastq | 74.0 | 55.1 | 0.74 |
 | Sequencing (Nov) | fastq | 48.0 | 38.3 | 0.80 |
 | Dante | fastq | 34.8 | 30.0 | 0.86 |
-| Wegen | cram | 25.8 | 23.3 | 0.90 |
+| WeGene | cram | 25.8 | 23.3 | 0.90 |
 | Nebula | fastq / cram | 35.1 / 35.4 | 31.7 / 32.0 | 0.90 |
 | tellmeGen | cram | 38.6 | 37.3 | 0.97 |
 | Sequencing.com | fastq | 27.5 | 29.5 | 1.07 |
@@ -29,7 +29,7 @@ M5 Pro, best done run per lab+kind, align min per Gbp (rows with gigabases; ≥ 
 | Biocampus | fastq | 229.3 | 55.1 | 0.24 | C + sort (16 Nov) |
 | Dante | fastq | 124.0 | 30.0 | 0.24 | C + bins |
 | Sequencing.com | fastq | 154.3 | 38.3 | 0.25 | C + sort (6 Dec) |
-| Wegen | fastq | 93.0 | 24.3 | 0.26 | C + sort |
+| WeGene | fastq | 93.0 | 24.3 | 0.26 | C + sort |
 | tellmeGen | fastq | 126.6 | 35.0 | 0.28 | C + sort |
 | Nebula | fastq | 110.9 | 31.7 | 0.29 | C + sort |
 | Dante | cram / bam | 103.5 / 103.8 | 34.0 / 37.0 | 0.33 / 0.36 | old path (Nov) |
@@ -42,8 +42,8 @@ Reading: the aligning costs 0.19–0.29 min per Gbp of reads on the M5 whatever 
 0.33–0.42 (unpack). Coverage alone is the wrong predictor for the build time: a kit with many duplicates (Sequencing.com)
 takes longer than its x says. The app's estimate already goes by gigabases (`SpeedBook`, `SpeedRun.Facts`), so nothing to
 change there. Gap: the test runs since 17 Dec record coverage but not gigabases in the matrix: full_runs_testapp.zsh should
-write the kit's Gbp (from the source's counted reads) so per-Gbp rows exist for Nebula/Wegen/tellmeGen CRAM on the new path.
+write the kit's Gbp (from the source's counted reads) so per-Gbp rows exist for Nebula/WeGene/tellmeGen CRAM on the new path.
 
 New path since 17 Dec (matrix with gigabases from the speed book, unpack + align per Gbp, M5): Sequencing.com FASTQ 0.19;
 Nebula CRAM 0.32 (A5b, port GPU, parts) to 0.39 (cmb). A lab CRAM still costs 1.7–2× a FASTQ per gigabase: that gap is
-what B2 (parts streamed, no FASTQ on disk) works on. Wegen and tellmeGen test runs have no speed-book twin, so no Gbp yet.
+what B2 (parts streamed, no FASTQ on disk) works on. WeGene and tellmeGen test runs have no speed-book twin, so no Gbp yet.
