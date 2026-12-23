@@ -6,6 +6,7 @@ is not walked twice and a decision starts from numbers already measured.
 
 ## How to read it
 
+- `HYPOTHESES.md` — **what we want to know next**, and the numbers, written before measuring, that would confirm or refute it.
 - `experiments/` — one page per experiment, newest first by date in the file name. Each says the **goal**, the
   **hypothesis**, the **setup** (Mac, data, tool versions, commands), the **numbers**, the **verdict** (Go, No-Go, Open) and
   **what not to retry, and why**.
