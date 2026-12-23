@@ -193,3 +193,7 @@ date,task,machine,cores,memory_gb,mode,source_disk,work_disk,parts,fastq_threads
 2026-12-23,"Nebula 35.4x CRAM, minibwa-rs gpu-rescue --inflight 2 --mem=0",M1 Pro,10,16,-,external,,,,115.71,,,GRCh38,samtools-rs 0.2.2; records 69802e98; smbd held one core
 2026-12-23,"Nebula 35.4x CRAM, minibwa-rs CPU, after a restart",M1 Pro,10,16,-,external,,,,93.64,,,GRCh38,samtools-rs 0.2.3; records 69802e98
 2026-12-23,"Nebula 35.4x CRAM, minibwa-rs gpu-rescue, after a restart",M1 Pro,10,16,-,external,,,,87.16,,,GRCh38,samtools-rs 0.2.3; records 69802e98
+2026-12-23,"HG002 chr20 28.8x BAM, variants, bcftools 1.25",M5 Pro,18,24,-,internal,internal,,,1.80,,,GRCh37,"two runs: 108 s, 108 s; wrong SNVs 872, wrong indels 876"
+2026-12-23,"HG002 chr20 28.8x BAM, variants, wgse-deepvariant 0.4.1",M5 Pro,18,24,gpu,internal,internal,,,0.85,,,GRCh37,"two runs: 51 s, 50 s; peak footprint 4.4 and 5.1 GiB; wrong SNVs 401, wrong indels 194"
+2026-12-23,"HG002 chr20 28.8x BAM, variants, bcftools 1.25",M1 Pro,10,16,-,internal,internal,,,2.83,,,GRCh37,"170 s; wrong SNVs 872, wrong indels 876"
+2026-12-23,"HG002 chr20 28.8x BAM, variants, wgse-deepvariant 0.4.1",M1 Pro,10,16,gpu,internal,internal,,,2.02,,,GRCh37,"121 s; peak footprint 5.2 GiB; wrong SNVs 401, wrong indels 194"
