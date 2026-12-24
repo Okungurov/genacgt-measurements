@@ -14,6 +14,9 @@ is not walked twice and a decision starts from numbers already measured.
   another: Mac, GenACGT build, tools' **generation**, test copy or not, kit (lab, kind, coverage), date, time per stage
   (unpack, align, sort + mark duplicates), CPU, the tools' peak memory, swap at start and its growth, and the records' MD5
   (same MD5 = the same BAM). Compare only rows of the same generation.
+  `cpu_avg_cores` is the cores in use over the whole build by the kernel's own count of the tools' processor time
+  (`cores_from` = log). Till 24 December 2026 the column held a sampled figure, 0.1 to 2.4 cores too low: the sampler saw
+  only the first 60 processes; rows of runs that never ended still carry it and say so.
 - `data/runs.csv` — every timed run in one table (what, on which Mac, how long, notes), experiments included.
 - `TEMPLATE.md` — the form a new experiment page follows.
 
