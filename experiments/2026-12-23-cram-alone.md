@@ -34,5 +34,7 @@ part that starts with 16 GB of memory not in use, else `gpu-rescue` (8 GB), else
 - **Streaming on the M1: refused.** 10 minutes slower, more memory, 1.9 GB of swap.
 - **A build killed on purpose** (`kill -9`, Sequencing.com, three times while the bins were packed), asked for again, went
   on each time from its finished pieces and ended with the same records, `samtools checksum` and flagstat as the whole build.
+- **The same for a CRAM in 6 streamed parts** (tellmeGen, killed with 1, 4 and 6 parts done): each part kept was used again, the last
+  leg (packing alone) took 12.07 min, and the records are the whole build's (9aa13e20).
 - **A CRAM's size is not a sum:** two builds with the same records differ by 2.0 MB of 60.4 GB (tellmeGen, CPU and GPU) and by 2.9 MB of
   16.2 GB (Sequencing.com, whole and cut). Compare records, not sizes.
