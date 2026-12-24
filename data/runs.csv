@@ -197,3 +197,5 @@ date,task,machine,cores,memory_gb,mode,source_disk,work_disk,parts,fastq_threads
 2026-12-23,"HG002 chr20 28.8x BAM, variants, wgse-deepvariant 0.4.1",M5 Pro,18,24,gpu,internal,internal,,,0.85,,,GRCh37,"two runs: 51 s, 50 s; peak footprint 4.4 and 5.1 GiB; wrong SNVs 401, wrong indels 194"
 2026-12-23,"HG002 chr20 28.8x BAM, variants, bcftools 1.25",M1 Pro,10,16,-,internal,internal,,,2.83,,,GRCh37,"170 s; wrong SNVs 872, wrong indels 876"
 2026-12-23,"HG002 chr20 28.8x BAM, variants, wgse-deepvariant 0.4.1",M1 Pro,10,16,gpu,internal,internal,,,2.02,,,GRCh37,"121 s; peak footprint 5.2 GiB; wrong SNVs 401, wrong indels 194"
+2026-12-24,"minibwa index -l, whole GRCh38, samtools-rs 0.2.3's port",M1 Pro,10,16,-,internal,internal,,,35.86,,,GRCh38,"2151.62 s wall, 2193.5 s CPU; 7.33 GB resident, 8.59 GB peak footprint; .l2b and .mbw the same byte for byte"
+2026-12-24,"HG002 30x, Y and MT for YFull: picked pairs aligned again with bwa mem 0.7.19",M5 Pro,18,24,-,internal,internal,,,11.7,,,T2T,"with minibwa 1.5 min; cut from the whole minibwa T2T 11 s; the same branch and the same chrM in all three"
