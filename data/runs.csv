@@ -199,3 +199,8 @@ date,task,machine,cores,memory_gb,mode,source_disk,work_disk,parts,fastq_threads
 2026-12-23,"HG002 chr20 28.8x BAM, variants, wgse-deepvariant 0.4.1",M1 Pro,10,16,gpu,internal,internal,,,2.02,,,GRCh37,"121 s; peak footprint 5.2 GiB; wrong SNVs 401, wrong indels 194"
 2026-12-24,"minibwa index -l, whole GRCh38, samtools-rs 0.2.3's port",M1 Pro,10,16,-,internal,internal,,,35.86,,,GRCh38,"2151.62 s wall, 2193.5 s CPU; 7.33 GB resident, 8.59 GB peak footprint; .l2b and .mbw the same byte for byte"
 2026-12-24,"HG002 30x, Y and MT for YFull: picked pairs aligned again with bwa mem 0.7.19",M5 Pro,18,24,-,internal,internal,,,11.7,,,T2T,"with minibwa 1.5 min; cut from the whole minibwa T2T 11 s; the same branch and the same chrM in all three"
+2026-12-25,"MyHeritage 1.9x single-end CRAM to GRCh38 CRAM, no collate, minibwa, C tools",M5 Pro,18,24,-,internal,internal,,,2.97,,,GRCh38,"178 s; 27,159,785 reads in and out; Temp at most 4.4 GB"
+2026-12-25,"MyHeritage 1.9x single-end CRAM to T2T CRAM, no collate, bwa-mem4, C tools",M5 Pro,18,24,-,internal,internal,,,2.50,,,T2T,"150 s; 27,159,785 reads in and out; Temp at most 4.3 GB"
+2026-12-25,"Sequencing.com 36x T2T CRAM to T2T CRAM, bwa mem 0.7.19",M5 Pro,18,24,-,internal,internal,,,212.26,205.8,,T2T,"records 9d4df22d"
+2026-12-25,"Sequencing.com 36x T2T CRAM to T2T CRAM, bwa-mem4 with GenACGT's changes",M5 Pro,18,24,-,internal,internal,,,26.03,19.4,,T2T,"records 9d4df22d = bwa mem's"
+2026-12-25,"Sequencing.com 36x T2T CRAM to T2T CRAM, bwa-mem4 with GenACGT's changes, 4 parts",M1 Pro,10,16,-,internal,internal,4,,64.92,50.9,,T2T,"records 24bd3044 = the M5's in 4 parts"
