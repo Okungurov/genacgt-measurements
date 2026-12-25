@@ -63,6 +63,14 @@ full method. "CPU" is always the fastest CPU version we have.
 ([page](experiments/2026-12-25-sw-profile-again.md)). The threshold, 1.2x of the whole step, is the same; the kernel it needs
 is now 1.71x at 40% (Sequencing.com), 1.53x at 48% (tellmeGen) and 1.34x at 66% (Nebula).
 
+**A2, how it is decided** (written 25 December 2026, before the runs). *Calls:* HG002, NovaSeq PCR-free 30x, on GenACGT's GRCh38 (no ALT), both
+aligners as the app ships them, chromosomes 1 to 22 inside GIAB v4.2.1's confident regions, compared by position, alleles and zygosity. Two callers,
+bcftools as GenACGT calls and DeepVariant 1.10: confirmed only if SNP and indel hold with both, refuted for a caller by its name otherwise. DeepVariant
+was trained on HG002 (chr20 to 22 left out) and on bwa mem's alignments, so chr20 to 22 get a line of their own. *Reads with a known place:* 10 million
+pairs drawn from CHM13 with variants and with a real run's qualities; it holds if minibwa places at MAPQ 20+ at most 0.1 percentage points fewer reads
+rightly than bwa-mem4 and at most 0.01 points more wrongly. *Known already:* on hs37d5 with a HiSeq kit (14 November, an older minibwa, bcftools)
+minibwa's F1 was 0.0001 lower for SNPs and **0.0020 lower for indels**, a miss.
+
 ## T. The complete genome (T2T-CHM13) in place of GRCh38
 
 | ID | Claim | Confirmed when | Refuted when | Data |
