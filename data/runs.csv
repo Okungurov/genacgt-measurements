@@ -208,3 +208,8 @@ date,task,machine,cores,memory_gb,mode,source_disk,work_disk,parts,fastq_threads
 2026-12-25,"minibwa index of T2T-CHM13 by fmblocks, 2 GB block",M5 Pro,18,24,-,internal,internal,,,0.41,,,,"24.8 s, peak 6.03 GB, the published bytes"
 2026-12-25,"minibwa index of hs37d5 by fmblocks, 2 GB block",M5 Pro,18,24,-,internal,internal,,,0.32,,,,"19.2 s, peak 5.66 GB, the published bytes"
 2026-12-25,"minibwa index of GRCh38 no ALT by fmblocks, 2 GB block",M1 Pro,10,16,-,internal,internal,,,0.71,,,,"42.6 s, peak 5.35 GB, the published bytes"
+2026-12-25,"minibwa index of GRCh38 no ALT from the FASTA by genacgt-index in the app, 2 GB block",M5 Pro,18,24,-,internal,internal,,,0.33,,,202612251611,"19.5 s, peak 5.68 GB, the published bytes"
+2026-12-25,"minibwa index of GRCh38 no ALT from the FASTA by genacgt-index in the app, 2 GB block",M1 Pro,10,16,-,internal,internal,,,0.70,,,202612251611,"41.8 s, peak 5.37 GB, the published bytes"
+2026-12-25,"bwa-mem4 index of GRCh38 no ALT from the FASTA by genacgt-index, 2 GB block",M5 Pro,18,24,-,internal,internal,,,0.43,,,,"25.7 s, peak 5.71 GB, the published bytes"
+2026-12-25,"bwa-mem4 index of T2T-CHM13 from the FASTA by genacgt-index, 2 GB block",M5 Pro,18,24,-,internal,internal,,,0.44,,,,"26.5 s, peak 6.38 GB before a memory fix, the published bytes"
+2026-12-25,"bwa-mem4 index of T2T-CHM13 from the FASTA by genacgt-index, 2 GB block",M1 Pro,10,16,-,internal,internal,,,0.96,,,,"57.4 s, peak 5.92 GB, the published bytes"

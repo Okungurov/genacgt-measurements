@@ -51,5 +51,27 @@ measured. A Mac with 8 GB was not measured either: a 1 GB block's 4.2 to 4.9 GB 
   piece of it. Not written, by this arithmetic.
 - **A bigger block:** 8 GB took 29 s against 23 s at 4 GB (before the NEON scan): new memory costs more than the scans it saves.
 
+## The tool made of it: genacgt-index, from the FASTA, for both aligners (the same day)
+`fmblocks` became `genacgt-index minibwa|bwa-mem4 <fasta>`, in GenACGT (`Sources/genacgt-index`, commit 31cf447). It reads the FASTA
+itself, plain or packed by bgzip, and writes every file of the index: `.l2b .mbw`, or `.bwt.2bit.64 .pac .ann .amb`. 2 GB blocks, one
+run each; the whole time, from the FASTA to the last file. Same = `cmp` or SHA-256 against the published index.
+
+| Mac | index | wall, s | CPU, s | peak footprint, GB | the published bytes |
+|---|---|---:|---:|---:|---|
+| M5 Pro | GRCh38, minibwa | 19.7 | 276 | 5.73 | yes |
+| M5 Pro | GRCh38, bwa-mem4 | 25.7 | 347 | 5.71 | yes |
+| M5 Pro | T2T, minibwa | 24.1 | | | yes |
+| M5 Pro | T2T, minibwa, 1 GB block | 25.2 | | 4.88 | yes |
+| M5 Pro | T2T, bwa-mem4 | 26.5 | | 6.38 (before a memory fix) | yes |
+| M5 Pro | hs37d5, minibwa | 18.9 | | 5.73 | yes |
+| M1 Pro | GRCh38, minibwa | 41.2 | 353 | 5.38 | yes |
+| M1 Pro | T2T, bwa-mem4 | 57.4 | 468 | 5.92 | yes |
+
+Control with the copy inside the installed app (build 202612251611), GRCh38, minibwa: M5 Pro 19.5 s, 5.68 GB; M1 Pro 41.8 s, 5.37 GB; the
+same bytes on both. Before: `bwa-mem4 index` took 52 GB for GRCh38, 9.3 min for T2T on the M5 Pro.
+
+Small genomes against the aligners' own builders (random ones with repeats, N, other letters, tiny sequences): every one that both could
+build gave the same files. chr20 plain and packed by bgzip gave the same files.
+
 ## Next
-Read the FASTA itself on every core; write bwa-mem4's index from the same sort (its text differs only in the letters put for N).
+Nothing on speed. In GenACGT the download stays the main way (the person's choice); this is the reserve.
