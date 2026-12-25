@@ -59,6 +59,10 @@ full method. "CPU" is always the fastest CPU version we have.
 ([measured 19 December](experiments/2026-12-19-sw-profile.md)). With the rest unchanged, 1.2x of the whole step needs a kernel
 1.75x faster at 39% and 1.46x at 53%. Below that, an own aligner is not worth its upkeep, whatever its kernel does alone.
 
+*25 December 2026:* measured again after minibwa's own speed-ups, the share is 40 to 66%
+([page](experiments/2026-12-25-sw-profile-again.md)). The threshold, 1.2x of the whole step, is the same; the kernel it needs
+is now 1.71x at 40% (Sequencing.com), 1.53x at 48% (tellmeGen) and 1.34x at 66% (Nebula).
+
 ## T. The complete genome (T2T-CHM13) in place of GRCh38
 
 | ID | Claim | Confirmed when | Refuted when | Data |
