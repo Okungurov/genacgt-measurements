@@ -32,3 +32,4 @@ bwa mem need not be run on this whole genome again: its records and bwa-mem4's a
 
 ## Next
 bwa-mem4's index of a whole genome takes 52 GB of memory to build, too much for either Mac here; it is downloaded.
+*The same day:* not any more. `genacgt-index` builds T2T's in 27 s on the M5 and 57 s on the M1, about 6 GB at most ([page](2026-12-25-index-in-blocks-every-core.md)).

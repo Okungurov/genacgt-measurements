@@ -51,7 +51,7 @@ full method. "CPU" is always the fastest CPU version we have.
 |---|---|---|---|---|
 | A1 | bwa-mem4 is the fastest short-read aligner on Apple silicon | at least 10% less wall time than the fastest minibwa, in every round | minibwa as fast or faster | HG002, Illumina 2x150, whole GRCh38 without ALT |
 | A2 | minibwa's speed costs no accuracy | F1 against GIAB within 0.0005 (SNP) and 0.001 (indel) of bwa-mem4's, same caller | worse by more than that | HG002 calls, and simulated CHM13 reads whose true place is known |
-| A3 | bwa-mem4 is usable on a 16 GB Mac, index included | the index is built or fetched, and it aligns without swap | either is impossible | the same |
+| A3 | bwa-mem4 is usable on a 16 GB Mac, index included | the index is built or fetched, and it aligns without swap | either is impossible | the same. **Confirmed** on T2T: index in 57 s, a whole kit without swap ([25 Dec](experiments/2026-12-25-bwa-mem4-16gb-no-swap.md)) |
 | A4 | Long reads: minimap2 gains from the GPU | at least 1.2x, the same records | under 1.2x, or records differ | HG002, HiFi and ONT |
 | A5 | An aligner of our own is worth writing | A1 to A4 and G2 to G4 show a part we can make faster, enough for 1.2x of the whole aligning step | no such part | no run of its own, only the arithmetic below |
 
