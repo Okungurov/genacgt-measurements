@@ -204,3 +204,7 @@ date,task,machine,cores,memory_gb,mode,source_disk,work_disk,parts,fastq_threads
 2026-12-25,"Sequencing.com 36x T2T CRAM to T2T CRAM, bwa mem 0.7.19",M5 Pro,18,24,-,internal,internal,,,212.26,205.8,,T2T,"records 9d4df22d"
 2026-12-25,"Sequencing.com 36x T2T CRAM to T2T CRAM, bwa-mem4 with GenACGT's changes",M5 Pro,18,24,-,internal,internal,,,26.03,19.4,,T2T,"records 9d4df22d = bwa mem's"
 2026-12-25,"Sequencing.com 36x T2T CRAM to T2T CRAM, bwa-mem4 with GenACGT's changes, 4 parts",M1 Pro,10,16,-,internal,internal,4,,64.92,50.9,,T2T,"records 24bd3044 = the M5's in 4 parts"
+2026-12-25,"minibwa index of GRCh38 no ALT by fmblocks, 2 GB block",M5 Pro,18,24,-,internal,internal,,,0.33,,,,"19.5 s, peak 5.64 GB, the published bytes"
+2026-12-25,"minibwa index of T2T-CHM13 by fmblocks, 2 GB block",M5 Pro,18,24,-,internal,internal,,,0.41,,,,"24.8 s, peak 6.03 GB, the published bytes"
+2026-12-25,"minibwa index of hs37d5 by fmblocks, 2 GB block",M5 Pro,18,24,-,internal,internal,,,0.32,,,,"19.2 s, peak 5.66 GB, the published bytes"
+2026-12-25,"minibwa index of GRCh38 no ALT by fmblocks, 2 GB block",M1 Pro,10,16,-,internal,internal,,,0.71,,,,"42.6 s, peak 5.35 GB, the published bytes"
