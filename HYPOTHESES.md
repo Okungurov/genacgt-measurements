@@ -79,6 +79,7 @@ Measured before this list existed, without thresholds written beforehand.
 |---|---|---|
 | A map of unique places lets easy pairs skip the aligner | refuted: 1.08x at most | [19 Dec](experiments/2026-12-19-t2t-fastpath-nogo.md) |
 | Compiler flags or a better NEON layer speed Smith-Waterman up | refuted: under 1% | [19 Dec](experiments/2026-12-19-sw-profile.md) |
+| Another language or SME2 beats C++ with NEON for Smith-Waterman | refuted: Rust equal, SME2 26 against 118 GCUPS | [25 Dec](experiments/2026-12-25-cpu-language.md) |
 | The GPU can compress a sorted BAM's blocks for us | rejected on paper, not measured | [21 Dec](experiments/2026-12-21-gpu-deflate-research.md) |
 | BAQ belongs on the GPU | refuted: its share is too small | [22 Dec](experiments/2026-12-22-baq-share.md) |
 | minibwa's seed extension gains from the GPU | M5 Pro: yes while memory is free; M1 Pro: no | [21 Dec](experiments/2026-12-21-minibwa-gpu.md), [22 Dec](experiments/2026-12-22-gpu-or-memory.md) |
