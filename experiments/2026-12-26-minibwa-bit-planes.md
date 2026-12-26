@@ -1,6 +1,6 @@
 # The GPU bench's kernel inside minibwa, on reads of the whole genome (2026-12-26)
 
-**Status:** GRCh38 is done on both Macs. T2T is being measured apart, and on the M1 Pro an index the memory compressor may not touch. A5's verdict waits for both.
+**Status:** GRCh38 is done on both Macs, and why the M1 Pro loses is proven: the memory compressor takes our index. T2T is being measured apart, and a version that holds less memory. A5's verdict waits for both.
 
 ## Goal
 A5 asks whether an aligner of our own is worth writing: is there a part we can make faster, enough for 1.2x of the whole aligning
@@ -89,9 +89,30 @@ Every run of both Macs: [`data/aligner-modes.csv`](../data/aligner-modes.csv).
 | HG002 NovaSeq | 4.86 / 3.66 | 13 / 33 / 103 | 1.5 / 3.4 / 10.0 |
 
 On the M5 Pro with 24 GB the same program on the same NovaSeq reads has 6 s of system time and 0.9 million reclaims. The mode holds 8.4 to 9.3 GiB, the
-rescue 7.1 to 7.5. The likely cause is the memory compressor of a 16 GB Mac, as with memory pinned away on the M5 Pro
-([23 December](2026-12-23-gpu-and-memory.md)). It is **not proven here**: the compressor was not counted in these runs, and the bit planes cost
-more system time than minibwa's kernel although both hold the same memory. The next run counts compressions, with the index locked in memory and without.
+rescue 7.1 to 7.5. The bit planes look dearer here than minibwa's kernel only because minibwa's own guard gave the GPU 12 of the 48 batches and ours all 48: for each batch
+really sent, the system time above the CPU mode is lower with the bit planes in all five labs (Nebula 3.55 against 5.57 s, NovaSeq 1.94 against 2.12).
+
+### It is the memory compressor: proven with a locked index
+The GPU mode keeps the state of every read of two batches between its two passes, about 3 GB more than the CPU mode. On 16 GB macOS makes room by compressing pages of
+**the index**, which every read needs again at once. The test: the same program with the index locked in memory (`mlock`), so the compressor may not touch it, and the Mac's
+count of compressed pages beside each run (`vm_stat`; 16 KiB a page). The bit planes with the insert sizes on all threads (4f2f9d0). Three rounds, medians:
+
+| lab | way | seconds | system time, s | pages compressed, millions |
+|---|---|---:|---:|---:|
+| Nebula | rescue (shipped there) | 51.99 | 16.8 | 0.7 |
+| | rescue, index locked | 49.76 | 6.5 | 0.1 |
+| | bit planes | 81.12 | 159.1 | 13.4 |
+| | **bit planes, index locked** | **41.82** | 12.8 | 0.6 |
+| HG002 NovaSeq | rescue (shipped there) | 53.01 | 11.4 | 0.4 |
+| | rescue, index locked | 53.03 | 8.6 | 0.1 |
+| | bit planes | 68.48 | 88.4 | 7.1 |
+| | **bit planes, index locked** | **49.12** | 13.5 | 0.5 |
+
+So on the M1 Pro too the kernel wins once the index stays in memory: 1.24x and 1.08x over the shipped mode, 1.19x and 1.08x over the shipped mode with its index locked as
+well. Nothing was swapped to disk in any run. Every run: [`data/m1-locked-index.csv`](../data/m1-locked-index.csv).
+
+**The M5 Pro has the same flaw, hidden by its 24 GB.** Same reads, output thrown away, three rounds: 0.13 to 0.17 million pages compressed a run, none in the CPU mode. Locking
+the index removes them and 2 s of system time, and changes the run by less than 1%. The cure is to hold less between the passes; it is being measured.
 
 ## Smith-Waterman's share, measured again
 As on 25 December (macOS `sample`, 3 s, busy samples, by source file; the shipped minibwa on the CPU, M5 Pro), on the new sets:
@@ -108,6 +129,7 @@ What is left on the CPU with the extension on the GPU (Nebula, the thread pool's
 the mate rescue 3.0, taking the GPU's answers into records 2.2, formatting 0.9, insert sizes 0.5 (on one thread while seventeen wait).
 
 ## What it says so far
-On GRCh38 the bit planes give 1.02 to 1.11x over the fastest minibwa on the M5 Pro and lose on the M1 Pro: less than the 1.2x A5 asks for, on both. This says
+On GRCh38 the bit planes give 1.02 to 1.11x over the fastest minibwa on the M5 Pro, less than the 1.2x A5 asks for. On the M1 Pro they lose as they are and give 1.08x on the public set (1.24x on
+Nebula) with the index locked in memory. This says
 nothing about T2T, where the repeats make other work: an earlier change to bwa-mem4's rescue took 8% of its instructions off on T2T and none on GRCh38. A5's verdict
-is written when T2T and the locked index are measured.
+is written when T2T and the version that holds less are measured.
