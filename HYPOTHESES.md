@@ -37,10 +37,10 @@ full method. "CPU" is always the fastest CPU version we have.
 
 | ID | Claim | Confirmed when | Refuted when | State |
 |---|---|---|---|---|
-| G1 | The GPU has more memory bandwidth to offer than the CPU | GPU triad at least 1.2x the CPU's | 1.0x or less | M5 Pro: 216 against 248 GB/s (0.87x), **refuted**; measured before this list existed. M1 Pro: waiting |
-| G2 | Smith-Waterman, scores only, 150 bp: the GPU wins | at least 1.2x end to end from some batch size on, memory at most 2x | under 1.2x at every batch size | to do |
-| G3 | The same with band, Z-drop and CIGAR, 150 bp to 10 kbp | as G2, for each length on its own | as G2 | to do |
-| G4 | Hard regions (satellites, duplications, chrY) take the GPU's lead away | lead on T2T-Hard at most 0.8 of the lead on Standard | 0.95 or more | to do |
+| G1 | The GPU has more memory bandwidth to offer than the CPU | GPU triad at least 1.2x the CPU's | 1.0x or less | M5 Pro: 216 against 248 GB/s (0.87x), **refuted**; measured before this list existed. M1 Pro: 160 against 143 GB/s (1.12x), between the two |
+| G2 | Smith-Waterman, scores only, 150 bp: the GPU wins | at least 1.2x end to end from some batch size on, memory at most 2x | under 1.2x at every batch size | M1 Pro: **confirmed**, 1.22x at 1.8 times the memory. M5 Pro: 1.41x but 3.1 times the memory, neither ([26 Dec](experiments/2026-12-26-gpu-smith-waterman.md)) |
+| G3 | The same with band, Z-drop and CIGAR, 150 bp to 10 kbp | as G2, for each length on its own | as G2 | 150 bp: **confirmed** on the M1 Pro (1.25x), on the M5 Pro 1.78x but 2.4 times the memory. 500 to 1,000 bp: **refuted** on the M1 Pro (0.75x at best), on the M5 Pro 1.68x but 2.5 times the memory. From 1 kbp on: **refuted** on both, 0.6x at best (the same page) |
+| G4 | Hard regions (satellites, duplications, chrY) take the GPU's lead away | lead on T2T-Hard at most 0.8 of the lead on Standard | 0.95 or more | **Refuted** without Z-drop (0.99 to 1.02) and on long reads; short pairs with Z-drop are between, 0.84 to 0.87 (the same page) |
 | G5 | A CPU + GPU pipeline beats either alone for a k-mer filter | at least 1.2x the better of the two | under 1.2x | to do |
 | G6 | Relationship matrix and PCA: the GPU beats Accelerate | at least 1.2x, PC1 to PC10 as in FP64 | under 1.2x, or the components differ | to do |
 | G7 | The M5 GPU's matrix blocks really work in our networks | per GPU core, the M5 gains over the M1 at least 2x more in a matrix product than in a plain shader | under 1.2x more | to do |
@@ -90,6 +90,7 @@ Measured before this list existed, without thresholds written beforehand.
 | Another language or SME2 beats C++ with NEON for Smith-Waterman | refuted: Rust equal, SME2 26 against 118 GCUPS | [25 Dec](experiments/2026-12-25-cpu-language.md) |
 | The GPU can compress a sorted BAM's blocks for us | rejected on paper, not measured | [21 Dec](experiments/2026-12-21-gpu-deflate-research.md) |
 | BAQ belongs on the GPU | refuted: its share is too small | [22 Dec](experiments/2026-12-22-baq-share.md) |
+| CPU and GPU sharing minibwa's extension calls beat either alone | yes: 1.8 to 2.0x the better one, 2.5 to 2.8x minibwa as shipped, that step alone; seen in G3's runs, not claimed beforehand | [26 Dec](experiments/2026-12-26-gpu-smith-waterman.md) |
 | minibwa's seed extension gains from the GPU | M5 Pro: yes while memory is free; M1 Pro: no | [21 Dec](experiments/2026-12-21-minibwa-gpu.md), [22 Dec](experiments/2026-12-22-gpu-or-memory.md) |
 
 ## Order
