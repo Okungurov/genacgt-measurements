@@ -71,7 +71,7 @@ Time, M5 Pro, swap unchanged throughout:
 | DeepVariant, wall | 2,829 s | 2,907 s |
 | CHM13, 10 million pairs, wall (two seeds) | 21.8, 21.6 s | 36.4, 35.5 s |
 
-minibwa ran with its GPU modes on, which change no record. Mapped reads: 99.42% against 99.70%; properly paired: 97.54% against 97.76%. The records of the two aligners are of course not the same.
+minibwa ran on the CPU alone (corrected 26 December: this line said its GPU modes were on; `SAMTOOLS_RS_ACCEL=all`, which the run had, does not turn them on). They change no record, only the time. Mapped reads: 99.42% against 99.70%; properly paired: 97.54% against 97.76%. The records of the two aligners are of course not the same.
 
 ## Verdict
 **The calls: confirmed, with both callers.** Nowhere is minibwa worse by more than the threshold; its only losses are DeepVariant's SNPs, a third of what was allowed. With bcftools it is *better* by more

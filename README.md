@@ -18,6 +18,7 @@ is not walked twice and a decision starts from numbers already measured.
   (`cores_from` = log). Till 24 December 2026 the column held a sampled figure, 0.1 to 2.4 cores too low: the sampler saw
   only the first 60 processes; rows of runs that never ended still carry it and say so.
 - `data/runs.csv` — every timed run in one table (what, on which Mac, how long, notes), experiments included.
+- `data/aligner-modes.csv` — every run of minibwa's modes (CPU, GPU, our kernel) on 8M pairs of five kits, both Macs, GRCh38 (T2T to come).
 - `TEMPLATE.md` — the form a new experiment page follows.
 
 ## Macs

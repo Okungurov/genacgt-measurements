@@ -1,5 +1,9 @@
 # samtools-rs 0.1.8 and minibwa with fixmate inside it (2026-12-20)
 
+> **Correction, 26 December 2026.** In `labs-reads-1M-pairs` Nebula is not a sample of the genome but one piece of it,
+> **chromosome 20, 30 to 45 Mb**, with the hard reads beside the centromere. Same output stays proven; its seconds describe that piece of the genome only. The whole build is not touched by this.
+> [New sets and new numbers](2026-12-26-minibwa-bit-planes.md).
+
 **Status:** Go — in GenACGT's main (844190e, 7bca278)
 
 ## Setup

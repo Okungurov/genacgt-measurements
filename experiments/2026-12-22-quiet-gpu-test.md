@@ -1,5 +1,9 @@
 # Can a 30-second test on made-up reads say whether minibwa's GPU modes pay on a Mac?
 
+> **Correction, 26 December 2026.** In `labs-reads-1M-pairs` Nebula is not a sample of the genome but one piece of it,
+> **chromosome 20, 30 to 45 Mb**, with the hard reads beside the centromere. The line on real reads leans on it at its worst ends (+17%, 3x). The test on made-up reads is not touched by this.
+> [New sets and new numbers](2026-12-26-minibwa-bit-planes.md).
+
 **Status:** yes for the direction, once the reads are as hard as real ones · memory is not seen, it needs its own rule
 
 **Date:** 22 Dec 2026 · **Macs:** M5 Pro (18 cores, 24 GB, `-t 18`), M1 Pro (10 cores, 16 GB, `-t 10`) · **Tools:** the app's `minibwa map` (samtools-rs 0.2.0), `-Y`, SAM to /dev/null

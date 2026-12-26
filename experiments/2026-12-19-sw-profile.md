@@ -1,5 +1,10 @@
 # Where minibwa's Smith-Waterman time goes, and cheap ways to cut it (2026-12-19)
 
+> **Correction, 26 December 2026.** In `labs-reads-1M-pairs` tellmeGen and Nebula are not a sample of the genome but one piece of it,
+> **chromosome 20, 30 to 45 Mb**, with the hard reads beside the centromere. Their shares (43% and 53%) are too high for those labs: over the whole genome Smith-Waterman is 40% and 44%.
+> Sequencing.com's set is spread over the genome, but a fifth of it does not map at all (0.5% in the kit used since), so its 39% is too low: 45%.
+> [New sets and new numbers](2026-12-26-minibwa-bit-planes.md).
+
 **Status:** No-Go for the cheap ways (compiler flags, the NEON layer); what is left is a project of its own
 
 ## Goal

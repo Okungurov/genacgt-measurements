@@ -1,5 +1,10 @@
 # Night of 22-23 Dec: streamed parts, the GPU, and the M1
 
+> **Note, 26 December 2026.** Which Nebula reads these are. *M1 Pro, 8M pairs* (117 s on the CPU): the 1M pairs of `labs-reads-1M-pairs` eight times over, that is chromosome 20,
+> 30 to 45 Mb, a dear piece; 8M pairs drawn from the whole kit take 53 s. *M5 Pro, 20 Gbp:* two of fifty pieces of the sorted CRAM (about chr1:0-58 Mb and chr19:30 Mb to
+> chr20:29 Mb), not the whole genome. The seconds and the ratios there describe those pieces. The whole builds are not touched by this.
+> [New sets and new numbers](2026-12-26-minibwa-bit-planes.md).
+
 **Status:** Go for `gpu-rescue` on the M1 Pro and `gpu-extd2` on the M5 Pro when enough memory is unused · open: one whole M5 build with 0.2.3
 
 **Date:** 22-23 Dec 2026 · **Macs:** M5 Pro, 18 cores, 24 GB; M1 Pro, 10 cores, 16 GB · **Build:** 202612222322 · **Tools:** samtools-rs 0.2.2 (every samtools/bcftools call and `minibwa map`) · GRCh38

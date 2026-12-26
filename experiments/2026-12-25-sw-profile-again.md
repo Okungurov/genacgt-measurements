@@ -1,5 +1,11 @@
 # Smith-Waterman's share after the 24 December changes (2026-12-25)
 
+> **Correction, 26 December 2026.** In `labs-reads-1M-pairs` tellmeGen and Nebula are not a sample of the genome but one piece of it,
+> **chromosome 20, 30 to 45 Mb**, with the hard reads beside the centromere. The shares 48% and 66%, and the kernels 1.53x and 1.34x, are wrong for those labs: over the whole genome
+> it is 40% and 44%, and a kernel 1.73x and 1.62x faster. "Hard reads (Nebula)" were a hard piece of chromosome 20, not a hard lab.
+> Sequencing.com's 40% came from a set where a fifth of the reads do not map: 45%, 1.59x.
+> [New sets and new numbers](2026-12-26-minibwa-bit-planes.md).
+
 **Status:** Done; A5's threshold stands on these numbers from now on
 
 ## Goal

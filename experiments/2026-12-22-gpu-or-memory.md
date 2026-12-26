@@ -1,5 +1,10 @@
 # What decides minibwa's GPU modes: the GPU's speed, or memory?
 
+> **Correction, 26 December 2026.** In `labs-reads-1M-pairs` Nebula is not a sample of the genome but one piece of it,
+> **chromosome 20, 30 to 45 Mb**, with the hard reads beside the centromere. Its rows describe that piece of the genome only: a pair costs about 1.9 times the CPU of one
+> drawn from the whole kit, most of it extension, so the GPU was waited for more than it is in a build. The order of the modes on the M1 Pro is measured again on the new page.
+> [New sets and new numbers](2026-12-26-minibwa-bit-planes.md).
+
 **Status:** answered for the M1 Pro and the M5 Pro on 1M pairs · whole builds on the M1 run in the night of 22–23 Dec
 
 **Date:** 22 Dec 2026 · **Macs:** M1 Pro (10 cores, 16 GB, `-t 8`), M5 Pro (18 cores, 24 GB, `-t 16`) · **Build:** GenACGT 202612221715 · **Tools:** the app's `minibwa map` (it says samtools-rs 0.2.0), and C minibwa `apple-gpu` 2fb00e0 (the GPU job in chunks; George, Okungurov/GenACGT#31) · `-Y -K 50m`, GRCh38 no-ALT

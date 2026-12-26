@@ -1,5 +1,10 @@
 # minibwa on the Mac's GPU (Metal), George's experiment, on the M5 Pro (2026-12-21)
 
+> **Correction, 26 December 2026.** In `labs-reads-1M-pairs` Nebula is not a sample of the genome but one piece of it,
+> **chromosome 20, 30 to 45 Mb**, with the hard reads beside the centromere. Same output stays proven; its seconds in the 1M-pair tables describe that piece of the genome only (about 1.9 times
+> the CPU of a pair drawn from the whole kit). The 100M-pair run and the whole build are not touched by this.
+> [New sets and new numbers](2026-12-26-minibwa-bit-planes.md).
+
 **Status:** No-Go for now (whole build −3.5% for +5 GB; one run each) — the SAM is the same everywhere. M5 Pro: the seed extension on the GPU is −23% wall on 100M pairs. M1 Pro: it loses (up to 2.5× slower); mate rescue alone is neutral there.
 
 ## Goal

@@ -1,5 +1,9 @@
 # samtools-rs 0.1.7 against 0.1.6 (2026-12-19)
 
+> **Correction, 26 December 2026.** In `labs-reads-1M-pairs` Nebula and tellmeGen are not a sample of the genome but one piece of it,
+> **chromosome 20, 30 to 45 Mb**, with the hard reads beside the centromere. Same output stays proven; their seconds describe that piece of the genome only. The whole builds are not touched by this.
+> [New sets and new numbers](2026-12-26-minibwa-bit-planes.md).
+
 **Status:** Go — in GenACGT's main since 19 December 2026 (5f3a818); M1 control not run yet (the person's word: not now)
 
 ## Goal
