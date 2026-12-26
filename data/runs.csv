@@ -213,3 +213,7 @@ date,task,machine,cores,memory_gb,mode,source_disk,work_disk,parts,fastq_threads
 2026-12-25,"bwa-mem4 index of GRCh38 no ALT from the FASTA by genacgt-index, 2 GB block",M5 Pro,18,24,-,internal,internal,,,0.43,,,,"25.7 s, peak 5.71 GB, the published bytes"
 2026-12-25,"bwa-mem4 index of T2T-CHM13 from the FASTA by genacgt-index, 2 GB block",M5 Pro,18,24,-,internal,internal,,,0.44,,,,"26.5 s, peak 6.38 GB before a memory fix, the published bytes"
 2026-12-25,"bwa-mem4 index of T2T-CHM13 from the FASTA by genacgt-index, 2 GB block",M1 Pro,10,16,-,internal,internal,,,0.96,,,,"57.4 s, peak 5.92 GB, the published bytes"
+2026-12-26,"HG002 NovaSeq 30x on GRCh38: align, sort, mark, minibwa, the check aligners_hg002_grch38.zsh",M5 Pro,18,24,gpu all,internal,internal,,,26.65,20.61,,,"aligner 1236.6 s, 17716 CPU s, peak 7.24 GB, no new swap"
+2026-12-26,"HG002 NovaSeq 30x on GRCh38: align, sort, mark, bwa-mem4 4.5.0, the check aligners_hg002_grch38.zsh",M5 Pro,18,24,-,internal,internal,,,32.12,25.96,,,"aligner 1557.7 s, 22089 CPU s, peak 8.38 GB, no new swap"
+2026-12-26,"HG002 NovaSeq 30x: DeepVariant 1.10 on minibwa's BAM, chr1-22",M5 Pro,18,24,-,4TB,internal,,,47.15,,,,"2829 s, a chromosome at a time"
+2026-12-26,"HG002 NovaSeq 30x: DeepVariant 1.10 on bwa-mem4's BAM, chr1-22",M5 Pro,18,24,-,4TB,internal,,,48.45,,,,"2907 s, a chromosome at a time"

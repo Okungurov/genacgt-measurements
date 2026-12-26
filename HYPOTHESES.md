@@ -50,7 +50,7 @@ full method. "CPU" is always the fastest CPU version we have.
 | ID | Claim | Confirmed when | Refuted when | Data |
 |---|---|---|---|---|
 | A1 | bwa-mem4 is the fastest short-read aligner on Apple silicon | at least 10% less wall time than the fastest minibwa, in every round | minibwa as fast or faster | HG002, Illumina 2x150, whole GRCh38 without ALT |
-| A2 | minibwa's speed costs no accuracy | F1 against GIAB within 0.0005 (SNP) and 0.001 (indel) of bwa-mem4's, same caller | worse by more than that | HG002 calls, and simulated CHM13 reads whose true place is known |
+| A2 | minibwa's speed costs no accuracy | F1 against GIAB within 0.0005 (SNP) and 0.001 (indel) of bwa-mem4's, same caller | worse by more than that | HG002 calls, and simulated CHM13 reads whose true place is known. **Calls: confirmed** with both callers; **known places: refuted**, 0.43 points fewer confident reads, nearly all in repeats ([26 Dec](experiments/2026-12-26-minibwa-accuracy-hg002.md)) |
 | A3 | bwa-mem4 is usable on a 16 GB Mac, index included | the index is built or fetched, and it aligns without swap | either is impossible | the same. **Confirmed** on T2T: index in 57 s, a whole kit without swap ([25 Dec](experiments/2026-12-25-bwa-mem4-16gb-no-swap.md)) |
 | A4 | Long reads: minimap2 gains from the GPU | at least 1.2x, the same records | under 1.2x, or records differ | HG002, HiFi and ONT |
 | A5 | An aligner of our own is worth writing | A1 to A4 and G2 to G4 show a part we can make faster, enough for 1.2x of the whole aligning step | no such part | no run of its own, only the arithmetic below |
@@ -70,6 +70,10 @@ was trained on HG002 (chr20 to 22 left out) and on bwa mem's alignments, so chr2
 pairs drawn from CHM13 with variants and with a real run's qualities; it holds if minibwa places at MAPQ 20+ at most 0.1 percentage points fewer reads
 rightly than bwa-mem4 and at most 0.01 points more wrongly. *Known already:* on hs37d5 with a HiSeq kit (14 November, an older minibwa, bcftools)
 minibwa's F1 was 0.0001 lower for SNPs and **0.0020 lower for indels**, a miss.
+
+*26 December 2026:* both parts have run ([page](experiments/2026-12-26-minibwa-accuracy-hg002.md)). F1, minibwa less bwa-mem4: bcftools +0.0005 (SNP) and
++0.0016 (indel), DeepVariant -0.0002 and +0.0002; the miss of 14 November did not come back. Reads with a known place at MAPQ 20+: 91.97% right against
+92.40%, 0.0035% wrong against 0.0043%. So minibwa costs nothing where GIAB can see, and is less sure of its reads inside repeats, where GIAB does not look.
 
 ## T. The complete genome (T2T-CHM13) in place of GRCh38
 
